@@ -83,6 +83,7 @@ body.content-active #main-invitation{opacity:1;transform:translateY(0)}
 .location-title{font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;color:var(--text-deep);margin-bottom:16px;line-height:1.2}
 .map-iframe-container{width:100%;height:240px;border-radius:8px;overflow:hidden;border:2px solid var(--text-gold);box-shadow:0 5px 15px rgba(201,155,36,.2);background:rgba(210,180,240,.35);display:flex;align-items:center;justify-content:center}
 .map-iframe-container iframe{width:100%;height:100%;border:0}
+.map-iframe-container img{width:100%;height:100%;object-fit:cover;display:block}
 .map-fallback{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--text-muted);padding:20px}
 .rsvp-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--text-muted);line-height:1.5;margin-bottom:24px;font-weight:600}
 .rsvp-input-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--text-accent);text-transform:uppercase;font-weight:600;display:block;margin-bottom:10px}
@@ -133,8 +134,8 @@ select.rsvp-input{appearance:none;-webkit-appearance:none;background-image:url("
 <h1 class="main-title reveal-up delay-2">Melany</h1>
 <p class="phrase reveal-up">"Y por fin veo la luz... Hoy comienza una nueva etapa mágica en mi vida y quiero compartirla con las personas que más amo."</p>
 <div class="divider-ornate reveal-scale"><div class="divider-ornate-diamond"></div></div>
-<div class="info-block reveal-up"><div class="info-label">Con la bendición de mi madre</div><div class="family-names">Alejandra Gómez</div></div>
-<div class="info-block reveal-up"><div class="info-label">Padrinos de Ceremonia</div><div class="family-names">Vanessa Gomez Garcia<br>Juan Carlos Cervantes Chanez</div></div>
+<div class="info-block reveal-up"><div class="info-label">Con la bendición de mi madre</div><div class="family-names">Alejandra Verónica Gómez García</div></div>
+<div class="info-block reveal-up"><div class="info-label">Padrinos de Ceremonia</div><div class="family-names">Vanessa Gomez Garcia<br>Juan Carlos Cervantes Sánchez</div></div>
 <div class="info-block reveal-up"><div class="info-label">Padrinos Especiales</div><div class="family-names sm">Dana Gomez Garcia<br>Axel Hernandez Chanez<br>Valeria Garcia Gonzalez<br>Javier Mosqueda Rivera<br>Ximena Gomez Hernandez<br>Mauricio Garcia Trujillo</div></div>
 <div class="info-block reveal-up"><div class="info-label">Abuelos Maternos</div><div class="family-names">Manuel Gomez Ovando<br>Monica Garcia Ramirez</div></div>
 <div class="info-block reveal-up"><div class="info-label">Corte de Honor</div><div class="family-names sm">Gael Sosa Gomez<br>André Hernández González<br>Bruno Tenorio Gonzalez<br>Brandon Tenorio Gonzalez</div></div>
@@ -157,13 +158,13 @@ select.rsvp-input{appearance:none;-webkit-appearance:none;background-image:url("
 <div class="info-block reveal-up"><div class="section-heading">Ceremonia Religiosa</div>
 <div class="location-wrapper reveal-scale delay-1"><div class="location-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
 <div class="location-hora">6:00 P.M.</div><div class="location-title">Misa de Acción de Gracias</div>
-<div class="map-iframe-container" id="map-ceremonia"><div class="map-fallback">Toca el botón para ver la ubicación</div></div>
+<div class="map-iframe-container" id="map-ceremonia"><img src="assets/IGLESIA.jpg" alt="Iglesia de la ceremonia" loading="lazy" onerror="this.outerHTML='<div class=&quot;map-fallback&quot;>Toca el botón para ver la ubicación</div>'"></div>
 <a class="btn-mapa" id="link-ceremonia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Abrir en Google Maps</a></div></div>
 <div class="divider-ornate reveal-scale"><div class="divider-ornate-diamond"></div></div>
 <div class="info-block reveal-up"><div class="section-heading">Recepción</div>
 <div class="location-wrapper reveal-scale delay-1"><div class="location-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
 <div class="location-hora">7:30 P.M.</div><div class="location-title">Salón de Eventos</div>
-<div class="map-iframe-container" id="map-recepcion"><div class="map-fallback">Toca el botón para ver la ubicación</div></div>
+<div class="map-iframe-container" id="map-recepcion"><img src="assets/salon.jpg" alt="Salón de eventos" loading="lazy" onerror="this.outerHTML='<div class=&quot;map-fallback&quot;>Toca el botón para ver la ubicación</div>'"></div>
 <a class="btn-mapa" id="link-recepcion" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Abrir en Google Maps</a></div></div>
 <div class="divider-ornate reveal-scale"><div class="divider-ornate-diamond"></div></div>
 <div class="bloque-vidrio reveal-scale"><div class="section-heading reveal-up">Código de Vestimenta</div>
@@ -171,7 +172,7 @@ select.rsvp-input{appearance:none;-webkit-appearance:none;background-image:url("
 <div class="divider-ornate reveal-scale"><div class="divider-ornate-diamond"></div></div>
 <div class="bloque-vidrio-alt reveal-scale"><div class="section-heading reveal-up">Un Agradecimiento</div>
 <p class="rsvp-intro reveal-up delay-1" style="margin-bottom:0">Con el corazón lleno de alegría, agradezco a Dios por la vida de mi hija Melany y por permitirnos celebrar juntos sus XV años. Gracias por ser parte de su historia y por acompañarnos en este día tan especial. Su presencia será nuestro mejor regalo.</p>
-<div class="reveal-up delay-2" style="font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;color:var(--text-accent);margin-top:14px;font-weight:600">— ALEJANDRA GÓMEZ</div></div>
+<div class="reveal-up delay-2" style="font-family:'Cinzel',serif;font-size:12px;letter-spacing:3px;color:var(--text-accent);margin-top:14px;font-weight:600">— ALEJANDRA VERÓNICA GÓMEZ GARCÍA</div></div>
 <div class="divider-ornate reveal-scale"><div class="divider-ornate-diamond"></div></div>
 <div class="bloque-vidrio reveal-scale"><div class="section-heading reveal-up">Cámara en Vivo</div>
 <p class="rsvp-intro reveal-up delay-1">Ayúdame a capturar cada destello de esta noche. Toca el botón para subir tus fotos y videos directo a nuestra galería.</p>
@@ -197,7 +198,7 @@ select.rsvp-input{appearance:none;-webkit-appearance:none;background-image:url("
 const WHATSAPP = '525545044466';
 const SHEETS_URL = ''; // URL del Apps Script del Panel de Confirmaciones (Google Sheets)
 const MAPS = {
-  ceremonia: { link: 'https://maps.app.goo.gl/Bo4XrAy3x3F7uW3y5?g_st=iw', embed: '' }, // pega aquí el src del iframe (Compartir > Insertar mapa)
+  ceremonia: { link: 'https://maps.app.goo.gl/Bo4XrAy3x3F7uW3y5?g_st=iw', embed: '' }, // si pegas aquí el src del iframe, reemplaza la foto por el mapa
   recepcion: { link: 'https://maps.app.goo.gl/1YonUMg5tMHv6Cu5A?g_st=iw', embed: '' }
 };
 const EVENT = new Date(2027, 1, 13, 18, 0, 0);
