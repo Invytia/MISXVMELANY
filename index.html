@@ -93,6 +93,9 @@ select.rsvp-input{appearance:none;-webkit-appearance:none;background-image:url("
 .btn-confirmar{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px 24px;background:linear-gradient(135deg,var(--text-accent),#5e2a78);color:#fff;border:none;font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-weight:600;border-radius:6px;box-shadow:0 6px 20px rgba(120,59,150,.4);transition:all .4s ease}
 .btn-confirmar:hover{box-shadow:0 8px 25px rgba(120,59,150,.55);transform:translateY(-2px)}
 .btn-confirmar svg{width:19px;height:19px;fill:#fff;flex-shrink:0}
+.pase-card{margin:0 auto 28px;max-width:300px;padding:18px 16px;border:1px solid rgba(201,155,36,.6);border-radius:10px;background:rgba(255,255,255,.55);box-shadow:0 6px 20px rgba(201,155,36,.15)}
+.pase-num{font-family:'Cinzel',serif;font-size:46px;font-weight:600;color:var(--text-accent);line-height:1.1}
+.pase-txt{font-family:'Cinzel',serif;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-top:2px}
 #glitter-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0;transition:opacity .8s}
 #glitter-canvas.visible{opacity:1}
 #music-control-btn{position:fixed;bottom:25px;right:25px;width:52px;height:52px;border-radius:50%;background:rgba(45,22,61,.85);border:1px solid rgba(201,155,36,.6);display:flex;justify-content:center;align-items:center;cursor:pointer;z-index:999;box-shadow:0 0 20px rgba(201,155,36,.4);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s,transform .3s}
@@ -139,6 +142,7 @@ select.rsvp-input{appearance:none;-webkit-appearance:none;background-image:url("
 <div class="info-block reveal-up"><div class="info-label">Padrinos Especiales</div><div class="family-names sm">Dana Gomez Garcia<br>Axel Hernandez Chanez<br>Valeria Garcia Gonzalez<br>Javier Mosqueda Rivera<br>Ximena Gomez Hernandez<br>Mauricio Garcia Trujillo</div></div>
 <div class="info-block reveal-up"><div class="info-label">Abuelos Maternos</div><div class="family-names">Manuel Gomez Ovando<br>Monica Garcia Ramirez</div></div>
 <div class="info-block reveal-up"><div class="info-label">Corte de Honor</div><div class="family-names sm">Gael Sosa Gomez<br>André Hernández González<br>Bruno Tenorio Gonzalez<br>Brandon Tenorio Gonzalez</div></div>
+<div class="pase-card reveal-scale" id="pase-card" style="display:none"><div class="info-label">Invitación válida para</div><div class="pase-num" id="pase-num">1</div><div class="pase-txt" id="pase-txt">persona</div></div>
 <div class="divider-ornate reveal-scale"><div class="divider-ornate-diamond"></div></div>
 <div class="section-heading-sm reveal-up">Cuenta Regresiva</div>
 <div class="countdown-grid reveal-scale" id="countdown-timer">
@@ -181,7 +185,8 @@ select.rsvp-input{appearance:none;-webkit-appearance:none;background-image:url("
 <div class="bloque-vidrio-alt reveal-scale"><div class="section-heading reveal-up">Confirmación de Asistencia</div>
 <p class="rsvp-intro reveal-up delay-1">Será un honor contar con tu luz en esta noche mágica. Por favor confirma tu asistencia.</p>
 <div class="reveal-up delay-2"><label class="rsvp-input-label" for="guest-name">Nombre Completo</label><input type="text" id="guest-name" class="rsvp-input" placeholder="Escribe tu nombre aquí…"></div>
-<div class="reveal-up delay-3" style="margin-top:15px"><label class="rsvp-input-label" for="guest-attend">¿Nos acompañarás?</label><select id="guest-attend" class="rsvp-input"><option value="Sí, ahí estaré">Sí, ahí estaré</option><option value="No podré asistir">No podré asistir</option></select></div>
+<div class="reveal-up delay-3" style="margin-top:15px"><label class="rsvp-input-label" for="guest-attend">¿Nos acompañarás?</label><select id="guest-attend" class="rsvp-input" onchange="togglePersonas()"><option value="Sí, ahí estaré">Sí, ahí estaré</option><option value="No podré asistir">No podré asistir</option></select></div>
+<div id="personas-wrap" style="margin-top:15px;display:none"><label class="rsvp-input-label" for="guest-personas">¿Cuántas personas asistirán?</label><select id="guest-personas" class="rsvp-input"></select></div>
 <div class="reveal-up delay-3"><button onclick="sendConfirmation()" class="btn-confirmar" style="margin-top:15px"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Confirmar por WhatsApp</button></div></div>
 <div class="divider-ornate reveal-scale"><div class="divider-ornate-diamond"></div></div>
 <div class="bloque-vidrio reveal-scale"><div class="section-heading reveal-up">Muro de los Deseos</div>
@@ -196,7 +201,7 @@ select.rsvp-input{appearance:none;-webkit-appearance:none;background-image:url("
 <script>
 /* ===== CONFIGURACIÓN ===== */
 const WHATSAPP = '525545044466';
-const SHEETS_URL = ''; // URL del Apps Script del Panel de Confirmaciones (Google Sheets)
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbysYYzhmJ79ehS5b6Rw1dqXns0i7-hqw5IxVpEzymsmBE0OjtOdiR4NGAvk6DeNK44TdQ/exec'; // URL del Apps Script del Panel de Confirmaciones (Google Sheets)
 const MAPS = {
   ceremonia: { link: 'https://maps.app.goo.gl/Bo4XrAy3x3F7uW3y5?g_st=iw', embed: '' }, // si pegas aquí el src del iframe, reemplaza la foto por el mapa
   recepcion: { link: 'https://maps.app.goo.gl/1YonUMg5tMHv6Cu5A?g_st=iw', embed: '' }
@@ -268,13 +273,35 @@ function openEnvelope(){
 function toggleMusic(){const a=document.getElementById('song');if(isPlaying){a.pause();isPlaying=false;}else{a.play().catch(()=>{});isPlaying=true;}updateMusicIcon();}
 function updateMusicIcon(){document.getElementById('music-icon').innerHTML=isPlaying?'<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>':'<path d="M8 5v14l11-7z"/>';}
 
+/* Pases numerados Invytia (?p=n) */
+const PASES = (function(){const n=parseInt(new URLSearchParams(location.search).get('p'),10);return n>=1&&n<=50?n:null;})();
+function postSheet(data){
+  if(!SHEETS_URL) return false;
+  try{fetch(SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});return true;}catch(e){return false;}
+}
+function togglePersonas(){
+  const w=document.getElementById('personas-wrap');
+  w.style.display=(PASES>1&&document.getElementById('guest-attend').value.indexOf('Sí')===0)?'block':'none';
+}
+(function(){
+  if(!PASES) return;
+  document.getElementById('pase-num').textContent=PASES;
+  document.getElementById('pase-txt').textContent=PASES===1?'persona':'personas';
+  document.getElementById('pase-card').style.display='';
+  const s=document.getElementById('guest-personas');
+  for(let i=1;i<=PASES;i++){const o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' persona':' personas');s.appendChild(o);}
+  s.value=PASES; togglePersonas();
+})();
+
 /* Confirmación */
 function sendConfirmation(){
   const inp=document.getElementById('guest-name'), attend=document.getElementById('guest-attend').value;
   if(!inp.value.trim()){alert('Por favor ingresa tu nombre completo.');inp.focus();return;}
-  const name=inp.value.trim();
-  if (SHEETS_URL) { try { fetch(SHEETS_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({nombre:name,asistencia:attend,fecha:new Date().toISOString()})}); } catch(e){} }
-  const msg='¡Hola! Soy '+name+' y te escribo para confirmar que *'+attend+'* a los XV Años de Melany.';
+  const name=inp.value.trim(), va=attend.indexOf('Sí')===0;
+  const personas=va?(PASES>1?parseInt(document.getElementById('guest-personas').value,10):1):0;
+  postSheet({tipo:'confirmacion',nombre:name,asistencia:attend,personas:personas,pases:PASES||'',fecha:new Date().toISOString()});
+  let msg='¡Hola! Soy '+name+' y te escribo para confirmar que *'+attend+'* a los XV Años de Melany.';
+  if(va&&PASES>1) msg+=' Asistiremos '+personas+' de '+PASES+' personas.';
   window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');
 }
 
@@ -299,12 +326,13 @@ function createLanterns(){
   for(let i=0;i<25;i++){const l=document.createElement('div'),w=Math.random()*15+12;l.className='lantern-light';l.style.cssText='width:'+w+'px;height:'+w*1.5+'px;left:'+Math.random()*100+'%;bottom:-50px;animation-duration:'+(Math.random()*14+12)+'s;animation-delay:'+Math.random()*10+'s';c.appendChild(l);}
 }
 
-/* Muro de deseos (WhatsApp) */
+/* Muro de deseos (Google Sheets, con WhatsApp como respaldo) */
 document.getElementById('wish-form').addEventListener('submit', function(e){
   e.preventDefault();
   const btn=document.getElementById('btn-wish'), n=document.getElementById('wish-nombre').value.trim(), m=document.getElementById('wish-mensaje').value.trim();
   if(!n||!m){alert('Por favor completa tu nombre y el mensaje.');return;}
-  window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('¡Hola! Soy '+n+' y quiero dejar este mensaje para Melany:\n\n"'+m+'"'),'_blank');
-  const o=btn.innerHTML;btn.innerHTML='¡Mensaje Preparado!';this.reset();setTimeout(()=>{btn.innerHTML=o;},3000);
+  const enviado=postSheet({tipo:'deseo',nombre:n,mensaje:m,fecha:new Date().toISOString()});
+  if(!enviado) window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('¡Hola! Soy '+n+' y quiero dejar este mensaje para Melany:\n\n"'+m+'"'),'_blank');
+  const o=btn.innerHTML;btn.innerHTML=enviado?'¡Mensaje Enviado!':'¡Mensaje Preparado!';this.reset();setTimeout(()=>{btn.innerHTML=o;},3000);
 });
 </script></body></html>
